@@ -1,0 +1,61 @@
+{
+  "name": "@knorq/codeguard",
+  "version": "0.1.0",
+  "description": "Claude Code security hook — detect secrets, hallucinated packages, dangerous commands, and slopsquatting",
+  "author": "morityuy",
+  "homepage": "https://knorq.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ym259/codeguard.git"
+  },
+  "bugs": "https://github.com/ym259/codeguard/issues",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "codeguard": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.map"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist coverage"
+  },
+  "dependencies": {
+    "zod": "^3.24.0"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "claude-code",
+    "security",
+    "hooks",
+    "PreToolUse",
+    "PostToolUse",
+    "secrets",
+    "slopsquatting",
+    "dangerous-commands",
+    "ai-code-quality"
+  ],
+  "devDependencies": {
+    "@types/node": "^25.3.3",
+    "tsup": "^8.3.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
